@@ -6,38 +6,72 @@ const validId = (id) => mongoose.Types.ObjectId.isValid(id);
 // POST /api/artworks — artist creates an artwork
 exports.createArtwork = async (req, res) => {
   try {
-    const { title, description, price, category, imageUrl } = req.body;
+    const {
+      title,
+      description,
+      price,
+      category,
+    } = req.body;
 
-    if (!title || !description || price === undefined || !category || !imageUrl) {
+    // Check required fields
+    if (
+      !title ||
+      !description ||
+      price === undefined ||
+      !category
+    ) {
       return res.status(400).json({
-        message: "Title, description, price, category and image URL are required",
+        message: "Title, description, price and category are required",
       });
     }
 
-    const numericPrice = Number(price);
-    if (!Number.isFinite(numericPrice) || numericPrice < 0) {
-      return res.status(400).json({ message: "Please enter a valid non-negative price" });
+    // Check image
+    if (!req.file) {
+      return res.status(400).json({
+        message: "Please upload an artwork image",
+      });
     }
 
+    // Validate price
+    const numericPrice = Number(price);
+
+    if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+      return res.status(400).json({
+        message: "Please enter a valid non-negative price",
+      });
+    }
+
+    // Store image path
+    const imageUrl = `/uploads/artworks/${req.file.filename}`;
+
+    // Create artwork
     const artwork = await Artwork.create({
       title: title.trim(),
       description: description.trim(),
       price: numericPrice,
       category: category.trim(),
-      imageUrl: imageUrl.trim(),
+      imageUrl: imageUrl,
       artist: req.user._id,
       isAvailable: true,
       moderationStatus: "pending",
     });
 
-    const populatedArtwork = await artwork.populate("artist", "name email role");
+    const populatedArtwork = await artwork.populate(
+      "artist",
+      "name email role"
+    );
+
     return res.status(201).json({
       message: "Artwork submitted successfully and is awaiting admin review",
       artwork: populatedArtwork,
     });
+
   } catch (error) {
     console.error("Create artwork error:", error);
-    return res.status(500).json({ message: "Unable to create artwork" });
+
+    return res.status(500).json({
+      message: "Unable to create artwork",
+    });
   }
 };
 
@@ -137,39 +171,68 @@ exports.updateArtwork = async (req, res) => {
     }
 
     const artwork = await Artwork.findById(req.params.id);
-    if (!artwork) return res.status(404).json({ message: "Artwork not found" });
 
-    if (String(artwork.artist) !== String(req.user._id)) {
-      return res.status(403).json({ message: "You can only edit your own artworks" });
+    if (!artwork) {
+      return res.status(404).json({ message: "Artwork not found" });
     }
 
-    const allowedFields = ["title", "description", "price", "category", "imageUrl", "isAvailable"];
+    // Check artwork ownership
+    if (String(artwork.artist) !== String(req.user._id)) {
+      return res.status(403).json({
+        message: "You can only edit your own artworks",
+      });
+    }
+
+    // Update allowed text fields
+    const allowedFields = [
+      "title",
+      "description",
+      "category",
+      "isAvailable",
+    ];
+
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) {
         artwork[field] = req.body[field];
       }
     }
 
+    // Validate and update price
     if (req.body.price !== undefined) {
       const numericPrice = Number(req.body.price);
+
       if (!Number.isFinite(numericPrice) || numericPrice < 0) {
-        return res.status(400).json({ message: "Please enter a valid non-negative price" });
+        return res.status(400).json({
+          message: "Please enter a valid non-negative price",
+        });
       }
+
       artwork.price = numericPrice;
     }
 
-    // Any edit returns the artwork to pending review.
+    // Update image only when a new image is uploaded
+    if (req.file) {
+      artwork.imageUrl = `/uploads/artworks/${req.file.filename}`;
+    }
+
+    // Any edit returns artwork to pending review
     artwork.moderationStatus = "pending";
+
     await artwork.save();
 
     const updatedArtwork = await artwork.populate("artist", "name email");
+
     return res.status(200).json({
       message: "Artwork updated and submitted for admin review",
       artwork: updatedArtwork,
     });
+
   } catch (error) {
     console.error("Update artwork error:", error);
-    return res.status(500).json({ message: "Unable to update artwork" });
+
+    return res.status(500).json({
+      message: "Unable to update artwork",
+    });
   }
 };
 

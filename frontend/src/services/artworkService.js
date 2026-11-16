@@ -10,6 +10,11 @@ const artworkApi = axios.create({
 artworkApi.interceptors.request.use((config) => {
   const token = localStorage.getItem("artspace_token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  // Let browser set multipart boundary for FormData
+  if (config.data instanceof FormData) {
+    delete config.headers["Content-Type"];
+    delete config.headers["content-type"];
+  }
   return config;
 });
 
