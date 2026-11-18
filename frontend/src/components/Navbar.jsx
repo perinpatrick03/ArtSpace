@@ -18,10 +18,27 @@ export default function Navbar() {
         <div className="nav-links">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/explore">Explore</NavLink>
+
           {user && <NavLink to="/profile">Profile</NavLink>}
+
+          {/* Member 2 - Artist Dashboard */}
           {user?.role === "artist" && (
-  <NavLink to="/artist">Artist Dashboard</NavLink>
-)}
+            <NavLink to="/artist">Artist Dashboard</NavLink>
+          )}
+
+          {/* Member 4 - Customer Features */}
+          {user?.role === "customer" && (
+            <>
+              <NavLink to="/wishlist">Wishlist</NavLink>
+              <NavLink to="/my-orders">My Orders</NavLink>
+            </>
+          )}
+
+          {/* Member 4 - Artist Orders */}
+          {user?.role === "artist" && (
+            <NavLink to="/artist/orders">Artist Orders</NavLink>
+          )}
+
           {!user ? (
             <>
               <NavLink to="/login">Login</NavLink>
@@ -30,7 +47,9 @@ export default function Navbar() {
           ) : (
             <>
               <span className="nav-user">Hi, {user.name}</span>
-              <button type="button" onClick={handleLogout}>Logout</button>
+              <button type="button" onClick={handleLogout}>
+                Logout
+              </button>
             </>
           )}
         </div>
