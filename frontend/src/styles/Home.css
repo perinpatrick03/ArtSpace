@@ -1,0 +1,236 @@
+/* ==================================
+   ARTSPACE HOME PAGE
+================================== */
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8f4ed;
+  color: #24221f;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ==================================
+   HERO SECTION
+================================== */
+
+.home-hero {
+  width: 100%;
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  background: #f1ede5;
+}
+
+.hero-content {
+  padding: 65px 35px 65px 9%;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  color: #a64f32;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 5.5vw, 82px);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -3px;
+  color: #24221f;
+  margin: 0;
+}
+
+.hero-highlight {
+  display: block;
+  color: #ae5638;
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 520px;
+  margin-top: 27px;
+  color: #55514b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 17px 25px;
+  background: #a94f32;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.hero-primary-btn:hover {
+  background: #843b27;
+  transform: translateY(-3px);
+}
+
+.hero-primary-btn span,
+.promo-button span {
+  font-size: 21px;
+}
+
+.hero-secondary-text {
+  color: #55514b;
+  font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #777067;
+}
+
+/* ==================================
+   HERO IMAGE
+================================== */
+
+.hero-image-wrapper {
+  width: 100%;
+  height: 570px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ==================================
+   PROMOTIONAL BANNER
+================================== */
+
+.home-promo {
+  margin: 22px 2%;
+  min-height: 165px;
+  padding: 30px 8%;
+  background: #eadfd1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.promo-eyebrow {
+  display: block;
+  color: #a64f32;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.promo-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #24221f;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 500;
+  margin: 0;
+}
+
+.promo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 17px 25px;
+  color: #292622;
+  background: #f8f4ed;
+  border: 1px solid #766b60;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.promo-button:hover {
+  background: #292622;
+  color: #ffffff;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 900px) {
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 55px 7%;
+  }
+
+  .hero-image-wrapper {
+    height: 420px;
+  }
+
+  .home-promo {
+    padding: 30px 6%;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .hero-content {
+    padding: 45px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 49px;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-image-wrapper {
+    height: 300px;
+  }
+
+  .home-promo {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 25px;
+  }
+
+  .promo-content h2 {
+    font-size: 32px;
+  }
+
+  .promo-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
