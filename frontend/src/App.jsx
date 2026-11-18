@@ -21,6 +21,12 @@ import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import ArtworkDetails from "./pages/ArtworkDetails";
 
+// Member 4 - Customer Orders and Wishlist
+import Wishlist from "./pages/customer/Wishlist";
+import OrderForm from "./pages/customer/OrderForm";
+import MyOrders from "./pages/customer/MyOrders";
+import ArtistOrders from "./pages/artist/ArtistOrders";
+
 // CSS
 import "./App.css";
 import "./styles/auth.css";
@@ -57,6 +63,15 @@ function AppRoutes() {
           path="/artist/artworks/:id/edit"
           element={<EditArtwork />}
         />
+
+        {/* Member 4 - Customer Orders and Wishlist */}
+        <Route path="/wishlist" element={<Wishlist />} />
+
+        <Route path="/orders/new/:artworkId" element={<OrderForm />} />
+
+        <Route path="/my-orders" element={<MyOrders />} />
+
+        <Route path="/artist/orders" element={<ArtistOrders />} />
 
         {/* Invalid Routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
