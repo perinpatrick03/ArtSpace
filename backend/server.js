@@ -12,6 +12,8 @@ const app = express();
 // Import Routes
 const authRoutes = require("./routes/authRoutes");
 const artworkRoutes = require("./routes/artworkRoutes");
+const wishlistRoutes = require("./routes/wishlistRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 // Middleware
 app.use(cors());
@@ -33,6 +35,12 @@ app.use("/api/v1/auth", authRoutes);
 
 // Artwork Routes
 app.use("/api/artworks", artworkRoutes);
+
+// Wishlist Routes
+app.use("/api/wishlist", wishlistRoutes);
+
+// Order Routes
+app.use("/api/orders", orderRoutes);
 
 // Home Route
 app.get("/", (req, res) => {

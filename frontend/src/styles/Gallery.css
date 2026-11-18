@@ -1,0 +1,260 @@
+/* ==================================
+   EXPLORE PAGE - BETTER TEXT VISIBILITY
+   Colour improvements only
+================================== */
+
+.gallery-explore-page {
+  background: #f8f4ed;
+  color: #24221f;
+}
+
+.explore-heading h1 {
+  color: #24221f;
+}
+
+.explore-heading > p:last-child {
+  color: #49443e;
+}
+
+/* Search and filter section */
+.explore-tools {
+  background: #eae5dc;
+  border-color: #d2c9bd;
+}
+
+.gallery-control label {
+  color: #39352f;
+}
+
+.gallery-search {
+  background: #ffffff;
+  border-color: #bcb3a7;
+}
+
+.gallery-search input {
+  color: #24221f;
+}
+
+.gallery-search input::placeholder {
+  color: #686159;
+  opacity: 1;
+}
+
+.search-icon {
+  color: #49443e;
+}
+
+.gallery-search-button {
+  background: #292e27;
+  color: #ffffff;
+}
+
+.gallery-control select {
+  color: #292e27;
+  background: #ffffff;
+  border-color: #bcb3a7;
+}
+
+.gallery-clear-button {
+  color: #49443e;
+}
+
+/* Results information */
+.gallery-results-row {
+  color: #49443e;
+}
+
+.gallery-results-row strong {
+  color: #24221f;
+}
+
+.gallery-results-row > span {
+  background: #eae5dc;
+  color: #39352f;
+}
+
+/* Artwork card text */
+.artwork-card {
+  background: #ffffff;
+}
+
+.artwork-card-meta {
+  color: #49443e;
+}
+
+.artwork-card-artist {
+  color: #49443e;
+}
+
+.artwork-card h3 {
+  color: #24221f;
+}
+
+.artwork-card-price {
+  color: #24221f;
+}
+
+/* Pagination */
+.gallery-pagination span {
+  color: #49443e;
+}
+
+.gallery-pagination strong {
+  color: #24221f;
+}
+
+.gallery-pagination button {
+  color: #24221f;
+  border-color: #bcb3a7;
+}
+
+/* Empty results */
+.gallery-empty h3 {
+  color: #24221f;
+}
+
+.gallery-empty p {
+  color: #49443e;
+}
+/* =========================================
+   EXPLORE PAGE - TOOLBAR ALIGNMENT FIX
+========================================= */
+
+.gallery-explore-page .explore-tools {
+  display: grid !important;
+  grid-template-columns: minmax(300px, 1.7fr)
+                         minmax(150px, 0.8fr)
+                         minmax(170px, 0.9fr)
+                         auto !important;
+  align-items: end !important;
+  gap: 18px !important;
+  width: 100%;
+  padding: 24px !important;
+  background: #eae5dc;
+  border: 1px solid #d2c9bd;
+}
+
+/* Search bar */
+.gallery-explore-page .gallery-search {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0;
+  height: 52px !important;
+  grid-column: auto !important;
+  background: #fff;
+  border: 1px solid #bcb3a7;
+}
+
+.gallery-explore-page .gallery-search .visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.gallery-explore-page .gallery-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background: #fff;
+  color: #24221f;
+}
+
+/* Search button */
+.gallery-explore-page .gallery-search-button {
+  height: 100%;
+  padding: 0 22px;
+  white-space: nowrap;
+  background: #292e27;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* Category and sorting controls */
+.gallery-explore-page .gallery-control {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-end;
+  gap: 9px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.gallery-explore-page .gallery-control label {
+  display: block !important;
+  margin: 0;
+  color: #39352f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gallery-explore-page .gallery-control select {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  background: #fff;
+  color: #292e27;
+  border: 1px solid #bcb3a7;
+}
+
+/* Reset button */
+.gallery-explore-page .gallery-clear-button {
+  height: 52px;
+  padding: 0 18px;
+  align-self: end;
+  white-space: nowrap;
+  background: #292e27;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.gallery-explore-page .gallery-clear-button:hover {
+  background: #a85f43;
+  color: #fff;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .gallery-explore-page .explore-tools {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .gallery-explore-page .gallery-search {
+    grid-column: 1 / -1 !important;
+  }
+
+  .gallery-explore-page .gallery-clear-button {
+    justify-self: start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery-explore-page .explore-tools {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+    padding: 17px !important;
+  }
+
+  .gallery-explore-page .gallery-search {
+    grid-column: auto !important;
+  }
+
+  .gallery-explore-page .gallery-clear-button {
+    width: 100%;
+  }
+}
