@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getMyArtworks, updateArtwork } from "../services/artworkService";
+import ARTWORK_CATEGORIES from "../constants/artworkCategories";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const BACKEND_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -106,7 +107,6 @@ export default function EditArtwork() {
       artworkData.append("category", form.category);
       artworkData.append("isAvailable", String(form.isAvailable));
 
-      // Attach a new image only if the artist selected one.
       if (image) {
         artworkData.append("image", image);
       }
@@ -138,6 +138,7 @@ export default function EditArtwork() {
       <h1>Edit Artwork</h1>
 
       <form className="auth-card" onSubmit={handleSubmit}>
+
         {error && (
           <p className="form-error" role="alert">
             {error}
@@ -176,13 +177,26 @@ export default function EditArtwork() {
         />
 
         <label htmlFor="category">Category</label>
-        <input
+
+        <select
           id="category"
           name="category"
           value={form.category}
           onChange={handleChange}
           required
-        />
+        >
+          {!ARTWORK_CATEGORIES.includes(form.category) && (
+            <option value={form.category}>
+              {form.category}
+            </option>
+          )}
+
+          {ARTWORK_CATEGORIES.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
 
         <label>Current artwork image</label>
 
@@ -201,6 +215,7 @@ export default function EditArtwork() {
         )}
 
         <label htmlFor="image">Choose a new image (optional)</label>
+
         <input
           id="image"
           name="image"
@@ -226,6 +241,7 @@ export default function EditArtwork() {
         </button>
 
         <Link to="/artist/artworks">Cancel</Link>
+
       </form>
     </main>
   );
