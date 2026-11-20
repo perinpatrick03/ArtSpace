@@ -57,13 +57,13 @@ export default function Wishlist() {
         <section className="ow-grid">
           {artworks.map((artwork) => (
             <article className="ow-card" key={artwork._id}>
-              <Link to={`/artworks/${artwork._id}`} className="ow-card-image">
+              <Link to={`/artwork/${artwork._id}`} className="ow-card-image">
                 <img src={getArtworkImageUrl(artwork.imageUrl)} alt={artwork.title}
                   onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "https://placehold.co/700x550?text=Artwork"; }} />
               </Link>
               <div className="ow-card-body">
                 <span className="ow-muted">{artwork.category} · {artwork.artist?.name || "ArtSpace Artist"}</span>
-                <h2><Link to={`/artworks/${artwork._id}`}>{artwork.title}</Link></h2>
+               <h2><Link to={`/artwork/${artwork._id}`}>{artwork.title}</Link></h2>
                 <strong>LKR {Number(artwork.price || 0).toLocaleString("en-LK")}</strong>
                 <div className="ow-card-actions">
                   <Link className="ow-primary" to={`/orders/new/${artwork._id}`}>Request to order</Link>

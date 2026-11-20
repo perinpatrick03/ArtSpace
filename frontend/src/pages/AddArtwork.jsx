@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createArtwork } from "../services/artworkService";
+import ARTWORK_CATEGORIES from "../constants/artworkCategories";
 
 export default function AddArtwork() {
   const navigate = useNavigate();
@@ -17,7 +18,6 @@ export default function AddArtwork() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Generate image preview
   useEffect(() => {
     if (!image) {
       setPreview(null);
@@ -30,7 +30,6 @@ export default function AddArtwork() {
     return () => URL.revokeObjectURL(imagePreview);
   }, [image]);
 
-  // Handle text inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -40,7 +39,6 @@ export default function AddArtwork() {
     }));
   };
 
-  // Handle local image selection
   const handleImageChange = (e) => {
     const selectedFile = e.target.files[0];
 
@@ -64,7 +62,6 @@ export default function AddArtwork() {
     setImage(selectedFile);
   };
 
-  // Submit artwork
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -103,7 +100,6 @@ export default function AddArtwork() {
   return (
     <main className="page-container add-artwork-page">
 
-      {/* Page Heading */}
       <section className="artist-page-header">
         <div>
           <span className="artist-eyebrow">ARTIST STUDIO</span>
@@ -119,12 +115,10 @@ export default function AddArtwork() {
         </Link>
       </section>
 
-      {/* Artwork Form */}
       <form onSubmit={handleSubmit} className="add-artwork-form">
 
         <div className="add-artwork-layout">
 
-          {/* Left: Artwork Information */}
           <section className="artwork-form-details">
 
             <div className="form-section-heading">
@@ -185,21 +179,27 @@ export default function AddArtwork() {
 
               <div className="form-group">
                 <label htmlFor="artwork-category">Category</label>
-                <input
+
+                <select
                   id="artwork-category"
-                  type="text"
                   name="category"
-                  placeholder="e.g. Painting"
                   value={form.category}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="">Select a category</option>
+
+                  {ARTWORK_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
               </div>
 
             </div>
           </section>
 
-          {/* Right: Image Upload */}
           <section className="artwork-image-section">
 
             <div className="form-section-heading">
@@ -247,10 +247,7 @@ export default function AddArtwork() {
               <div className="image-preview">
                 <h3>Image Preview</h3>
 
-                <img
-                  src={preview}
-                  alt="Artwork Preview"
-                />
+                <img src={preview} alt="Artwork Preview" />
               </div>
             )}
 
@@ -258,7 +255,6 @@ export default function AddArtwork() {
 
         </div>
 
-        {/* Form Footer */}
         <div className="artwork-form-footer">
           <p>
             Please review your artwork information before submitting.
@@ -278,7 +274,6 @@ export default function AddArtwork() {
         </div>
 
       </form>
-
     </main>
   );
 }

@@ -1,3 +1,4 @@
+const User = require("../models/User");
 const mongoose = require("mongoose");
 const Artwork = require("../models/Artwork");
 
@@ -91,37 +92,85 @@ exports.getMyArtworks = async (req, res) => {
 
 // GET /api/artworks — public gallery endpoint for Member 03
 // Only approved and available artworks are shown publicly.
+// GET /api/artworks — public gallery endpoint
+// Search by title, description, category and artist name.
 exports.getPublicArtworks = async (req, res) => {
   try {
-    const { search, category, sort = "newest", page = 1, limit = 12 } = req.query;
-    const filter = { moderationStatus: "approved", isAvailable: true };
+    const {
+      search,
+      category,
+      sort = "newest",
+      page = 1,
+      limit = 12,
+    } = req.query;
 
-    if (category) filter.category = category;
-    if (search) {
+    const filter = {
+      moderationStatus: "approved",
+      isAvailable: true,
+    };
+
+    // Category filter
+    if (category) {
+      filter.category = category;
+    }
+
+    // Search functionality
+    if (search && String(search).trim()) {
       const safeSearch = String(search).trim();
+
+      // Escape special regex characters
+      const escapedSearch = safeSearch.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+      );
+
+      const searchRegex = new RegExp(escapedSearch, "i");
+
+      // Find artists matching the search keyword
+      const matchingArtists = await User.find({
+        name: searchRegex,
+        role: "artist",
+      }).select("_id");
+
+      const artistIds = matchingArtists.map((artist) => artist._id);
+
       filter.$or = [
-        { title: { $regex: safeSearch, $options: "i" } },
-        { description: { $regex: safeSearch, $options: "i" } },
-        { category: { $regex: safeSearch, $options: "i" } },
+        { title: searchRegex },
+        { description: searchRegex },
+        { category: searchRegex },
+        { artist: { $in: artistIds } },
       ];
     }
 
+    // Sorting
     const sortOptions = {
       newest: { createdAt: -1 },
       oldest: { createdAt: 1 },
       priceLow: { price: 1 },
       priceHigh: { price: -1 },
     };
-    const selectedSort = sortOptions[sort] || sortOptions.newest;
-    const currentPage = Math.max(1, Number.parseInt(page, 10) || 1);
-    const pageSize = Math.min(50, Math.max(1, Number.parseInt(limit, 10) || 12));
 
+    const selectedSort = sortOptions[sort] || sortOptions.newest;
+
+    // Pagination
+    const currentPage = Math.max(
+      1,
+      Number.parseInt(page, 10) || 1
+    );
+
+    const pageSize = Math.min(
+      50,
+      Math.max(1, Number.parseInt(limit, 10) || 12)
+    );
+
+    // Fetch artworks and total count
     const [artworks, total] = await Promise.all([
       Artwork.find(filter)
         .populate("artist", "name")
         .sort(selectedSort)
         .skip((currentPage - 1) * pageSize)
         .limit(pageSize),
+
       Artwork.countDocuments(filter),
     ]);
 
@@ -134,9 +183,13 @@ exports.getPublicArtworks = async (req, res) => {
         totalPages: Math.ceil(total / pageSize),
       },
     });
+
   } catch (error) {
     console.error("Get public artworks error:", error);
-    return res.status(500).json({ message: "Unable to retrieve artworks" });
+
+    return res.status(500).json({
+      message: "Unable to retrieve artworks",
+    });
   }
 };
 

@@ -1,0 +1,295 @@
+/* ==================================
+   ARTSPACE NAVBAR
+================================== */
+
+.site-header {
+  width: 100%;
+  background: #fffdf9;
+  border-bottom: 1px solid #eee5d9;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.site-nav {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Brand */
+
+.brand {
+  color: #29231f;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+/* Navigation links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nav-links > a:not(.brand) {
+  position: relative;
+  padding: 10px 13px;
+  border-radius: 7px;
+  color: #51483f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+/* Hover */
+
+.nav-links > a:not(.brand):hover {
+  color: #a65e43;
+  background: #f7eee7;
+}
+
+/* Active page */
+
+.nav-links > a.active {
+  color: #a65e43;
+  background: #f5e9df;
+}
+
+/* User greeting */
+
+.nav-user {
+  color: #76675c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Logout button */
+
+.nav-links > button {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 17px;
+  background: #a65e43;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.nav-links > button:hover {
+  background: #85472f;
+}
+
+/* Keyboard accessibility */
+
+.nav-links a:focus-visible,
+.nav-links button:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #a65e43;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .site-nav {
+    padding: 15px 4%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 550px) {
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links > a:not(.brand) {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .nav-user {
+    font-size: 12px;
+  }
+}
+/* ==================================
+   ARTSPACE NAVBAR
+================================== */
+
+.site-header {
+  width: 100%;
+  background: #fffdf9;
+  border-bottom: 1px solid #eee5d9;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.site-nav {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand {
+  color: #29231f;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.nav-links > a:not(.brand) {
+  position: relative;
+  padding: 12px 5px;
+  color: #51483f;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease;
+}
+
+/* Simple hover */
+
+.nav-links > a:not(.brand):hover {
+  color: #a65e43;
+  background: transparent;
+}
+
+/* Active page - underline only */
+
+.nav-links > a.active {
+  color: #a65e43;
+  background: transparent;
+}
+
+.nav-links > a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: #a65e43;
+  border-radius: 2px;
+}
+
+/* Remove unwanted click highlight */
+
+.nav-links a,
+.nav-links button,
+.brand {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-links a:focus:not(:focus-visible),
+.nav-links button:focus:not(:focus-visible),
+.brand:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* User greeting */
+
+.nav-user {
+  color: #76675c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Logout */
+
+.nav-links > button {
+  border: none;
+  border-radius: 5px;
+  padding: 10px 17px;
+  background: #a65e43;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.nav-links > button:hover {
+  background: #85472f;
+}
+
+/* Keyboard accessibility */
+
+.nav-links a:focus-visible,
+.nav-links button:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #a65e43;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .site-nav {
+    padding: 15px 4%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 550px) {
+  .nav
