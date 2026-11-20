@@ -30,7 +30,10 @@ export default function Explore() {
     return () => { active = false; };
   }, [search, category, sort, page, retryKey]);
 
-  const submitSearch = () => { setPage(1); setSearch(searchInput.trim()); };
+  const submitSearch = (value = searchInput) => {
+  setPage(1);
+  setSearch(value.trim());
+};
   const changeCategory = (value) => { setPage(1); setCategory(value); };
   const changeSort = (event) => { setPage(1); setSort(event.target.value); };
   const clearFilters = () => { setSearchInput(""); setSearch(""); setCategory("All"); setSort("newest"); setPage(1); };

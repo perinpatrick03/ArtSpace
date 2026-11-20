@@ -1,9 +1,35 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { useLayoutEffect } from "react";
 
 // Common Components
 import Navbar from "./components/Navbar";
+
+// Remove focus from previously clicked elements after navigation
+function RouteFocusReset() {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    const activeElement = document.activeElement;
+
+    if (
+      activeElement &&
+      activeElement !== document.body &&
+      typeof activeElement.blur === "function"
+    ) {
+      activeElement.blur();
+    }
+  }, [location.pathname, location.search]);
+
+  return null;
+}
 
 // Member 1 - Authentication
 import Login from "./pages/Login";
@@ -27,11 +53,18 @@ import OrderForm from "./pages/customer/OrderForm";
 import MyOrders from "./pages/customer/MyOrders";
 import ArtistOrders from "./pages/artist/ArtistOrders";
 
+// Member 5 - Admin Management
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import ManageUsers from "./pages/admin/ManageUsers";
+import ManageArtworks from "./pages/admin/ManageArtworks";
+
 // CSS
 import "./App.css";
 import "./styles/auth.css";
 import "./styles/artwork.css";
 import "./styles/Gallery.css";
+import "./styles/Admin.css";
+
 
 function AppRoutes() {
   const { loading } = useAuth();
@@ -42,6 +75,9 @@ function AppRoutes() {
 
   return (
     <>
+      {/* Remove previous click focus after route navigation */}
+      <RouteFocusReset />
+
       <Navbar />
 
       <Routes>
@@ -66,12 +102,14 @@ function AppRoutes() {
 
         {/* Member 4 - Customer Orders and Wishlist */}
         <Route path="/wishlist" element={<Wishlist />} />
-
         <Route path="/orders/new/:artworkId" element={<OrderForm />} />
-
         <Route path="/my-orders" element={<MyOrders />} />
-
         <Route path="/artist/orders" element={<ArtistOrders />} />
+
+        {/* Member 5 - Admin Dashboard and Management */}
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<ManageUsers />} />
+        <Route path="/admin/artworks" element={<ManageArtworks />} />
 
         {/* Invalid Routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -79,6 +117,22 @@ function AppRoutes() {
     </>
   );
 }
+
+
+function AdminRoute({ children }) {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role !== "admin") {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
 
 export default function App() {
   return (

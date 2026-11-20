@@ -1,3 +1,6 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -14,7 +17,7 @@ const authRoutes = require("./routes/authRoutes");
 const artworkRoutes = require("./routes/artworkRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const orderRoutes = require("./routes/orderRoutes");
-
+const adminRoutes = require("./routes/adminRoutes");
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -41,6 +44,9 @@ app.use("/api/wishlist", wishlistRoutes);
 
 // Order Routes
 app.use("/api/orders", orderRoutes);
+
+//Admin routes
+app.use("/api/admin", adminRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
