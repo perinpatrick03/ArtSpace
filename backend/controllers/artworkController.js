@@ -1,11 +1,17 @@
+
 const User = require("../models/User");
 const mongoose = require("mongoose");
 const Artwork = require("../models/Artwork");
+const imagekit = require("../config/imagekit");
+const { toFile } = require("@imagekit/nodejs");
 
 const validId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 // POST /api/artworks — artist creates an artwork
 exports.createArtwork = async (req, res) => {
+  let uploadedFileId = null;
+  let imageSavedToDatabase = false;
+
   try {
     const {
       title,
@@ -15,12 +21,7 @@ exports.createArtwork = async (req, res) => {
     } = req.body;
 
     // Check required fields
-    if (
-      !title ||
-      !description ||
-      price === undefined ||
-      !category
-    ) {
+    if (!title || !description || price === undefined || !category) {
       return res.status(400).json({
         message: "Title, description, price and category are required",
       });
@@ -42,20 +43,36 @@ exports.createArtwork = async (req, res) => {
       });
     }
 
-    // Store image path
-    const imageUrl = `/uploads/artworks/${req.file.filename}`;
+    // Upload image to ImageKit
+    const uploadResponse = await imagekit.files.upload({
+      file: await toFile(
+        req.file.buffer,
+        req.file.originalname
+      ),
+      fileName: req.file.originalname,
+      folder: "/artworks",
+    });
 
-    // Create artwork
+    // Get ImageKit image URL and file ID
+    const imageUrl = uploadResponse.url;
+    const imageKitFileId = uploadResponse.fileId;
+
+    uploadedFileId = imageKitFileId;
+
+    // Create artwork in MongoDB
     const artwork = await Artwork.create({
       title: title.trim(),
       description: description.trim(),
       price: numericPrice,
       category: category.trim(),
       imageUrl: imageUrl,
+      imageKitFileId: imageKitFileId,
       artist: req.user._id,
       isAvailable: true,
       moderationStatus: "pending",
     });
+
+    imageSavedToDatabase = true;
 
     const populatedArtwork = await artwork.populate(
       "artist",
@@ -70,11 +87,24 @@ exports.createArtwork = async (req, res) => {
   } catch (error) {
     console.error("Create artwork error:", error);
 
+    // Clean up ImageKit image if MongoDB failed to save it
+    if (uploadedFileId && !imageSavedToDatabase) {
+      try {
+        await imagekit.files.delete(uploadedFileId);
+      } catch (imageError) {
+        console.error(
+          "ImageKit cleanup failed:",
+          imageError.message
+        );
+      }
+    }
+
     return res.status(500).json({
       message: "Unable to create artwork",
     });
   }
 };
+
 
 // GET /api/artworks/mine — current artist's own artworks
 exports.getMyArtworks = async (req, res) => {
@@ -83,15 +113,21 @@ exports.getMyArtworks = async (req, res) => {
       .populate("artist", "name email")
       .sort({ createdAt: -1 });
 
-    return res.status(200).json({ count: artworks.length, artworks });
+    return res.status(200).json({
+      count: artworks.length,
+      artworks,
+    });
+
   } catch (error) {
     console.error("Get my artworks error:", error);
-    return res.status(500).json({ message: "Unable to retrieve your artworks" });
+
+    return res.status(500).json({
+      message: "Unable to retrieve your artworks",
+    });
   }
 };
 
-// GET /api/artworks — public gallery endpoint for Member 03
-// Only approved and available artworks are shown publicly.
+
 // GET /api/artworks — public gallery endpoint
 // Search by title, description, category and artist name.
 exports.getPublicArtworks = async (req, res) => {
@@ -132,7 +168,9 @@ exports.getPublicArtworks = async (req, res) => {
         role: "artist",
       }).select("_id");
 
-      const artistIds = matchingArtists.map((artist) => artist._id);
+      const artistIds = matchingArtists.map(
+        (artist) => artist._id
+      );
 
       filter.$or = [
         { title: searchRegex },
@@ -193,11 +231,14 @@ exports.getPublicArtworks = async (req, res) => {
   }
 };
 
-// GET /api/artworks/:id — public detail endpoint for Member 03
+
+// GET /api/artworks/:id — public detail endpoint
 exports.getArtworkById = async (req, res) => {
   try {
     if (!validId(req.params.id)) {
-      return res.status(400).json({ message: "Invalid artwork ID" });
+      return res.status(400).json({
+        message: "Invalid artwork ID",
+      });
     }
 
     const artwork = await Artwork.findOne({
@@ -206,27 +247,41 @@ exports.getArtworkById = async (req, res) => {
     }).populate("artist", "name bio");
 
     if (!artwork) {
-      return res.status(404).json({ message: "Artwork not found" });
+      return res.status(404).json({
+        message: "Artwork not found",
+      });
     }
 
     return res.status(200).json({ artwork });
+
   } catch (error) {
     console.error("Get artwork error:", error);
-    return res.status(500).json({ message: "Unable to retrieve artwork" });
+
+    return res.status(500).json({
+      message: "Unable to retrieve artwork",
+    });
   }
 };
 
+
 // PATCH /api/artworks/:id — owner artist updates their artwork
 exports.updateArtwork = async (req, res) => {
+  let uploadedFileId = null;
+  let imageSavedToDatabase = false;
+
   try {
     if (!validId(req.params.id)) {
-      return res.status(400).json({ message: "Invalid artwork ID" });
+      return res.status(400).json({
+        message: "Invalid artwork ID",
+      });
     }
 
     const artwork = await Artwork.findById(req.params.id);
 
     if (!artwork) {
-      return res.status(404).json({ message: "Artwork not found" });
+      return res.status(404).json({
+        message: "Artwork not found",
+      });
     }
 
     // Check artwork ownership
@@ -263,17 +318,50 @@ exports.updateArtwork = async (req, res) => {
       artwork.price = numericPrice;
     }
 
+    // Store the previous ImageKit file ID
+    const previousImageKitFileId = artwork.imageKitFileId;
+
     // Update image only when a new image is uploaded
     if (req.file) {
-      artwork.imageUrl = `/uploads/artworks/${req.file.filename}`;
+      const uploadResponse = await imagekit.files.upload({
+        file: await toFile(
+          req.file.buffer,
+          req.file.originalname
+        ),
+        fileName: req.file.originalname,
+        folder: "/artworks",
+      });
+
+      artwork.imageUrl = uploadResponse.url;
+      artwork.imageKitFileId = uploadResponse.fileId;
+
+      uploadedFileId = uploadResponse.fileId;
     }
 
     // Any edit returns artwork to pending review
     artwork.moderationStatus = "pending";
 
+    // Save updated artwork in MongoDB
     await artwork.save();
 
-    const updatedArtwork = await artwork.populate("artist", "name email");
+    imageSavedToDatabase = true;
+
+    // Delete previous image after successful database update
+    if (req.file && previousImageKitFileId) {
+      try {
+        await imagekit.files.delete(previousImageKitFileId);
+      } catch (imageError) {
+        console.error(
+          "Previous ImageKit image deletion failed:",
+          imageError.message
+        );
+      }
+    }
+
+    const updatedArtwork = await artwork.populate(
+      "artist",
+      "name email"
+    );
 
     return res.status(200).json({
       message: "Artwork updated and submitted for admin review",
@@ -283,30 +371,73 @@ exports.updateArtwork = async (req, res) => {
   } catch (error) {
     console.error("Update artwork error:", error);
 
+    // Clean up newly uploaded image if MongoDB failed to save it
+    if (uploadedFileId && !imageSavedToDatabase) {
+      try {
+        await imagekit.files.delete(uploadedFileId);
+      } catch (imageError) {
+        console.error(
+          "New ImageKit image cleanup failed:",
+          imageError.message
+        );
+      }
+    }
+
     return res.status(500).json({
       message: "Unable to update artwork",
     });
   }
 };
 
+
 // DELETE /api/artworks/:id — owner artist deletes their artwork
 exports.deleteArtwork = async (req, res) => {
   try {
     if (!validId(req.params.id)) {
-      return res.status(400).json({ message: "Invalid artwork ID" });
+      return res.status(400).json({
+        message: "Invalid artwork ID",
+      });
     }
 
     const artwork = await Artwork.findById(req.params.id);
-    if (!artwork) return res.status(404).json({ message: "Artwork not found" });
 
-    if (String(artwork.artist) !== String(req.user._id)) {
-      return res.status(403).json({ message: "You can only delete your own artworks" });
+    if (!artwork) {
+      return res.status(404).json({
+        message: "Artwork not found",
+      });
     }
 
+    // Check artwork ownership
+    if (String(artwork.artist) !== String(req.user._id)) {
+      return res.status(403).json({
+        message: "You can only delete your own artworks",
+      });
+    }
+
+    // Delete artwork from MongoDB
     await artwork.deleteOne();
-    return res.status(200).json({ message: "Artwork deleted successfully" });
+
+    // Delete associated ImageKit image
+    if (artwork.imageKitFileId) {
+      try {
+        await imagekit.files.delete(artwork.imageKitFileId);
+      } catch (imageError) {
+        console.error(
+          "ImageKit image deletion failed:",
+          imageError.message
+        );
+      }
+    }
+
+    return res.status(200).json({
+      message: "Artwork deleted successfully",
+    });
+
   } catch (error) {
     console.error("Delete artwork error:", error);
-    return res.status(500).json({ message: "Unable to delete artwork" });
+
+    return res.status(500).json({
+      message: "Unable to delete artwork",
+    });
   }
 };

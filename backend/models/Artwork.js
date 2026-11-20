@@ -30,6 +30,10 @@ const artworkSchema = new mongoose.Schema(
       required: [true, "Artwork image URL is required"],
       trim: true,
     },
+    imageKitFileId: {
+  type: String,
+  default: null,
+},
     artist: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getMyArtworks, updateArtwork } from "../services/artworkService";
+import { getArtworkImageUrl } from "../services/galleryService";
 import ARTWORK_CATEGORIES from "../constants/artworkCategories";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-const BACKEND_URL = API_BASE_URL.replace(/\/api\/?$/, "");
+
 
 export default function EditArtwork() {
   const { id } = useParams();
@@ -34,12 +34,8 @@ export default function EditArtwork() {
           category: found.category,
           isAvailable: found.isAvailable,
         });
-
-        const imageUrl = found.imageUrl.startsWith("http")
-          ? found.imageUrl
-          : `${BACKEND_URL}${found.imageUrl}`;
-
-        setPreview(imageUrl);
+        setPreview(getArtworkImageUrl(found.imageUrl));
+        
       } catch (err) {
         setError(err.response?.data?.message || "Unable to load artwork.");
       }
