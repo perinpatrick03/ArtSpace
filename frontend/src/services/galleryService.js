@@ -1,7 +1,10 @@
+
 import axios from "axios";
 
-// Keep this base URL consistent with Member 02's artworkService.js.
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+// Keep this base URL consistent with artworkService.js.
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 const galleryApi = axios.create({
@@ -20,11 +23,18 @@ export const fetchArtworkById = async (id) => {
   return response.data;
 };
 
-// Member 02 stores uploaded images as /uploads/artworks/<filename>.
-// Convert those relative paths to the backend origin, not the Vite frontend origin.
+// Supports both ImageKit URLs and older local image paths.
 export const getArtworkImageUrl = (imageUrl) => {
-  if (!imageUrl) return "https://placehold.co/900x700?text=ArtSpace+Artwork";
-  if (/^(https?:|data:|blob:)/i.test(imageUrl)) return imageUrl;
+  if (!imageUrl) {
+    return "https://placehold.co/900x700?text=ArtSpace+Artwork";
+  }
+
+  // ImageKit URLs and other absolute image URLs.
+  if (/^(https?:|data:|blob:)/i.test(imageUrl)) {
+    return imageUrl;
+  }
+
+  // Convert old relative image paths into backend URLs.
   return `${BACKEND_ORIGIN}/${String(imageUrl).replace(/^\/+/, "")}`;
 };
 
