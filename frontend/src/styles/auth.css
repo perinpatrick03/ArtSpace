@@ -145,3 +145,73 @@
 .auth-card button[type="submit"]:hover:not(:disabled), .auth-card > button:hover:not(:disabled) {
   box-shadow: 0 10px 22px rgba(196,106,74,.25);
 }
+
+
+/* =========================================
+   PASSWORD SHOW / HIDE BUTTON
+========================================= */
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.auth-card .password-input-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.auth-card .password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #777168;
+
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.auth-card .password-toggle:hover {
+  background-color: #f3eee7 !important;
+  color: #a85f43;
+  transform: translateY(-50%) !important;
+}
+
+.auth-card .password-toggle:focus-visible {
+  outline: 2px solid var(--as-terracotta);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Remove decorative circle from Login page */
+.login-page::before {
+  display: none !important;
+}
+
+.auth-card .password-toggle:hover {
+  transform: translateY(-50%) !important;
+}

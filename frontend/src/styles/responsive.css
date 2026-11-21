@@ -1,0 +1,195 @@
+
+/* =========================================
+   ARTSPACE - GLOBAL RESPONSIVE STYLES
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   TABLET VIEW
+   Two artwork cards per row
+========================================= */
+
+@media (min-width: 651px) and (max-width: 950px) {
+  .gallery-explore-page .artwork-grid,
+  .artwork-grid,
+  .ow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* =========================================
+   MOBILE VIEW
+   Exactly ONE artwork per row
+========================================= */
+
+@media (max-width: 650px) {
+
+  main,
+  section {
+    min-width: 0;
+  }
+
+  /* Artwork grids across the application */
+
+  .gallery-explore-page .artwork-grid,
+  .artwork-grid,
+  .ow-grid,
+  .admin-artwork-grid,
+  .artist-feature-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+
+    width: calc(100% - 32px);
+    max-width: 520px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    gap: 20px;
+  }
+
+  /* Artwork cards */
+
+  .gallery-explore-page .artwork-card,
+  .artwork-card,
+  .ow-card,
+  .admin-artwork-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Artwork images */
+
+  .gallery-explore-page .artwork-card-media,
+  .artwork-card-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-explore-page .artwork-card-image,
+  .artwork-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Artwork content */
+
+  .gallery-explore-page .artwork-card-content,
+  .artwork-card-content,
+  .ow-card-body {
+    padding: 17px;
+  }
+
+  /* Explore heading */
+
+  .gallery-explore-page .explore-heading {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .gallery-explore-page .explore-heading h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  /* Search and filters */
+
+  .gallery-explore-page .explore-tools,
+  .gallery-explore-page .gallery-results-row {
+    width: calc(100% - 32px);
+  }
+
+  .gallery-explore-page .gallery-results-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 28px;
+  }
+
+  /* Wishlist images */
+
+  .ow-card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .ow-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Artist artwork list */
+
+  .artwork-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .artwork-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .artwork-item > img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px;
+    aspect-ratio: 4 / 3;
+    object-fit: contain !important;
+  }
+
+  /* Wishlist buttons */
+
+  .ow-card-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ow-card-actions > * {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Pagination */
+
+  .gallery-pagination {
+    padding: 0 16px;
+  }
+
+  /* Admin tables */
+
+  .admin-table-container,
+  .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

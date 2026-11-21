@@ -253,19 +253,7 @@
   font-weight: 600;
 }
 
-/* =====================================================
-   7. ARTWORK GRID
-===================================================== */
 
-.gallery-explore-page .artwork-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 30px;
-
-  width: min(100% - 48px, 1250px);
-  margin: 0 auto 45px;
-}
 
 /* =====================================================
    8. ARTWORK CARD
@@ -585,17 +573,32 @@
 
 /* BACK TO EXPLORE */
 
+
 .artwork-details-page .gallery-back-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
-  margin-bottom: 35px;
+
+  width: fit-content;
+  margin: 0 auto 35px 0;
+
   color: #777168;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+
   transition: color 0.25s ease;
 }
+
+.artwork-details-page .gallery-back-link:hover {
+  color: #a85f43;
+}
+
+.artwork-details-page .gallery-back-link span {
+  font-size: 21px;
+}
+
 
 .artwork-details-page .gallery-back-link:hover {
   color: #a85f43;
