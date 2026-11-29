@@ -438,7 +438,12 @@
 
 .admin-artwork-image {
   width: 100%;
-  height: 215px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
   overflow: hidden;
   background: #f0eef5;
 }
@@ -446,7 +451,9 @@
 .admin-artwork-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .admin-no-image {

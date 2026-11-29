@@ -215,3 +215,9 @@
 .auth-card .password-toggle:hover {
   transform: translateY(-50%) !important;
 }
+
+.auth-page::before,
+.auth-page::after {
+  display: none !important;
+}
+
