@@ -8,7 +8,8 @@ import {
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { useLayoutEffect } from "react";
-
+//constant
+import ARTWORK_CATEGORIES from "./constants/artworkCategories";
 // Common Components
 import Navbar from "./components/Navbar";
 

@@ -145,3 +145,36 @@
 .auth-card button[type="submit"]:hover:not(:disabled), .auth-card > button:hover:not(:disabled) {
   box-shadow: 0 10px 22px rgba(196,106,74,.25);
 }
+/* Password visibility toggle */
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 50px !important;
+}
+
+.password-input-wrapper .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.password-input-wrapper .password-toggle:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-50%);
+}

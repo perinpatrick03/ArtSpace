@@ -8,7 +8,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
+  const [showPassword, setShowPassword] = useState(false);
   const handleChange = (event) => {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
@@ -40,9 +40,27 @@ export default function Login() {
           onChange={handleChange} autoComplete="email" required />
 
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" value={form.password}
-          onChange={handleChange} autoComplete="current-password" required />
 
+<div className="password-input-wrapper">
+  <input
+    id="password"
+    name="password"
+    type={showPassword ? "text" : "password"}
+    value={form.password}
+    onChange={handleChange}
+    autoComplete="current-password"
+    required
+  />
+
+  <button
+    type="button"
+    className="password-toggle"
+    onClick={() => setShowPassword(!showPassword)}
+    aria-label={showPassword ? "Hide password" : "Show password"}
+  >
+    {showPassword ? "🙈" : "👁"}
+  </button>
+</div>
         <button type="submit" disabled={submitting}>
           {submitting ? "Logging in..." : "Login"}
         </button>

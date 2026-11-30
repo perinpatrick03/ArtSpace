@@ -14,6 +14,8 @@ export default function Register() {
   });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (event) => {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -63,14 +65,51 @@ export default function Register() {
         </select>
 
         <label htmlFor="password">Password (minimum 6 characters)</label>
-        <input id="password" name="password" type="password" value={form.password}
-          onChange={handleChange} autoComplete="new-password" minLength="6" required />
 
+<div className="password-input-wrapper">
+  <input
+    id="password"
+    name="password"
+    type={showPassword ? "text" : "password"}
+    value={form.password}
+    onChange={handleChange}
+    autoComplete="new-password"
+    minLength="6"
+    required
+  />
+
+  <button
+    type="button"
+    className="password-toggle"
+    onClick={() => setShowPassword(!showPassword)}
+    aria-label={showPassword ? "Hide password" : "Show password"}
+  >
+   {showPassword ? "🙈" : "👁"}
+  </button>
+</div>
         <label htmlFor="confirmPassword">Confirm password</label>
-        <input id="confirmPassword" name="confirmPassword" type="password"
-          value={form.confirmPassword} onChange={handleChange}
-          autoComplete="new-password" minLength="6" required />
 
+<div className="password-input-wrapper">
+  <input
+    id="confirmPassword"
+    name="confirmPassword"
+    type={showConfirmPassword ? "text" : "password"}
+    value={form.confirmPassword}
+    onChange={handleChange}
+    autoComplete="new-password"
+    minLength="6"
+    required
+  />
+
+  <button
+    type="button"
+    className="password-toggle"
+    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+  >
+    {showConfirmPassword ?"🙈" : "👁"} 
+  </button>
+</div>
         <button type="submit" disabled={submitting}>
           {submitting ? "Creating account..." : "Register"}
         </button>
