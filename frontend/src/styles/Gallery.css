@@ -1,0 +1,1096 @@
+/* =====================================================
+   ARTSPACE - PREMIUM EXPLORE PAGE
+   Colour Palette: Ivory, Cream, Terracotta, Charcoal
+===================================================== */
+
+.gallery-explore-page {
+  min-height: 100vh;
+  padding: 55px 0 85px;
+  background: #f8f5ef;
+  color: #292820;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   1. EXPLORE HEADER
+===================================================== */
+
+.gallery-explore-page .explore-heading {
+  max-width: 850px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.gallery-explore-page .gallery-eyebrow {
+  margin: 0 0 18px;
+  color: #a85f43;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.gallery-explore-page .explore-heading h1 {
+  margin: 0 0 18px;
+  color: #292820 !important;
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.gallery-explore-page .explore-heading > p:last-child {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #777168;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   2. SEARCH AND FILTER CONTAINER
+===================================================== */
+
+.gallery-explore-page .explore-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 20px;
+
+  width: min(100% - 48px, 1050px);
+  margin: 0 auto;
+  padding: 26px;
+
+  background: #ffffff;
+  border: 1px solid #eae3d9;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(40, 35, 29, 0.045);
+
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   3. SEARCH BAR
+===================================================== */
+
+.gallery-explore-page .gallery-search {
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+  padding: 5px 7px 5px 18px;
+
+  background: #faf9f6;
+  border: 1px solid #e5ddd2;
+  border-radius: 9px;
+
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.gallery-explore-page .gallery-search:focus-within {
+  border-color: #a85f43;
+  box-shadow: 0 0 0 3px rgba(168, 95, 67, 0.09);
+}
+
+.gallery-explore-page .search-icon {
+  color: #a85f43;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.gallery-explore-page .gallery-search input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 8px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #292820;
+  font-size: 14px;
+}
+
+.gallery-explore-page .gallery-search input::placeholder {
+  color: #a49b90;
+}
+
+.gallery-explore-page .gallery-search-button {
+  min-width: 110px;
+  height: 42px;
+  padding: 0 22px;
+
+  background: #a85f43;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.gallery-explore-page .gallery-search-button:hover {
+  background: #85452f;
+}
+
+.gallery-explore-page .search-clear {
+  background: transparent;
+  border: none;
+  color: #777168;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   4. CATEGORY AND SORT DROPDOWNS
+===================================================== */
+
+.gallery-explore-page .gallery-control {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.gallery-explore-page .gallery-control label {
+  color: #49443d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gallery-explore-page .gallery-control select {
+  width: 100%;
+  height: 47px;
+  padding: 0 38px 0 14px;
+
+  background-color: #faf9f6;
+  color: #39352f;
+
+  border: 1px solid #e1d8cc;
+  border-radius: 8px;
+  outline: none;
+
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gallery-explore-page .gallery-control select:hover,
+.gallery-explore-page .gallery-control select:focus {
+  border-color: #a85f43;
+  box-shadow: 0 0 0 3px rgba(168, 95, 67, 0.09);
+}
+
+/* =====================================================
+   5. RESET FILTER BUTTON
+===================================================== */
+
+.gallery-explore-page .gallery-clear-button {
+  height: 47px;
+  padding: 0 20px;
+
+  background: #ffffff;
+  color: #a85f43;
+
+  border: 1px solid #b96849;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.gallery-explore-page .gallery-clear-button:hover {
+  background: #a85f43;
+  color: #ffffff;
+}
+
+/* =====================================================
+   6. RESULTS INFORMATION
+===================================================== */
+
+.gallery-explore-page .gallery-results-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  width: min(100% - 48px, 1250px);
+  margin: 42px auto 22px;
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #e5ddd2;
+}
+
+.gallery-explore-page .gallery-results-row p {
+  margin: 0;
+  color: #777168;
+  font-size: 14px;
+}
+
+.gallery-explore-page .gallery-results-row strong {
+  color: #292820;
+  font-weight: 700;
+}
+
+.gallery-explore-page .gallery-results-row span {
+  color: #a85f43;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+
+/* =====================================================
+   8. ARTWORK CARD
+===================================================== */
+
+.gallery-explore-page .artwork-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e9e2d8;
+  border-radius: 12px;
+
+  box-shadow: 0 5px 22px rgba(40, 35, 29, 0.055);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-explore-page .artwork-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(40, 35, 29, 0.12);
+}
+
+/* =====================================================
+   9. ARTWORK IMAGE
+===================================================== */
+
+.gallery-explore-page .artwork-card-media {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  background: #f1ede6;
+}
+
+.gallery-explore-page .artwork-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition: transform 0.45s ease;
+}
+
+.gallery-explore-page .artwork-card:hover .artwork-card-image {
+  transform: scale(1.045);
+}
+
+/* =====================================================
+   10. ARTWORK INFORMATION
+===================================================== */
+
+.gallery-explore-page .artwork-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 21px;
+}
+
+.gallery-explore-page .artwork-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 14px;
+}
+
+.gallery-explore-page .artwork-card-category {
+  color: #a85f43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.gallery-explore-page .artwork-card-artist {
+  color: #898176;
+  font-size: 12px;
+}
+
+.gallery-explore-page .artwork-card h3 {
+  margin: 0 0 11px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gallery-explore-page .artwork-card h3 a {
+  color: #292820;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.gallery-explore-page .artwork-card h3 a:hover {
+  color: #a85f43;
+}
+
+.gallery-explore-page .artwork-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+
+  min-height: 64px;
+  margin: 0 0 20px;
+
+  color: #777168;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   11. PRICE AND VIEW ARTWORK BUTTON
+===================================================== */
+
+.gallery-explore-page .artwork-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+
+  margin-top: auto;
+  padding-top: 17px;
+
+  border-top: 1px solid #eee9e1;
+}
+
+.gallery-explore-page .artwork-card-price {
+  color: #292820;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.gallery-explore-page .artwork-card-arrow {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  background: #292820;
+  color: #ffffff;
+
+  border-radius: 7px;
+
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background 0.25s ease;
+}
+
+.gallery-explore-page .artwork-card-arrow:hover {
+  background: #a85f43;
+}
+
+/* =====================================================
+   12. EMPTY AND ERROR STATES
+===================================================== */
+
+.gallery-explore-page .gallery-empty,
+.gallery-explore-page .gallery-error-panel {
+  width: min(100% - 48px, 900px);
+  margin: 40px auto;
+  padding: 45px 25px;
+
+  background: #ffffff;
+  border: 1px solid #e9e2d8;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.gallery-explore-page .gallery-empty h3,
+.gallery-explore-page .gallery-error-panel strong {
+  color: #292820;
+}
+
+.gallery-explore-page .gallery-empty p,
+.gallery-explore-page .gallery-error-panel p {
+  color: #777168;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   13. PAGINATION
+===================================================== */
+
+.gallery-explore-page .gallery-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+
+  margin: 45px auto 0;
+}
+
+.gallery-explore-page .gallery-pagination button {
+  padding: 11px 20px;
+
+  background: #ffffff;
+  color: #292820;
+
+  border: 1px solid #e1d8cc;
+  border-radius: 7px;
+
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gallery-explore-page .gallery-pagination button:hover:not(:disabled) {
+  background: #a85f43;
+  color: #ffffff;
+  border-color: #a85f43;
+}
+
+.gallery-explore-page .gallery-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gallery-explore-page .gallery-pagination span {
+  color: #777168;
+  font-size: 13px;
+}
+
+/* =====================================================
+   14. TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 950px) {
+  .gallery-explore-page .artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+  }
+}
+
+/* =====================================================
+   15. MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+  .gallery-explore-page {
+    padding-top: 38px;
+  }
+
+  .gallery-explore-page .explore-heading {
+    margin-bottom: 30px;
+  }
+
+  .gallery-explore-page .explore-tools {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .gallery-explore-page .gallery-search {
+    grid-column: auto;
+  }
+
+  .gallery-explore-page .gallery-search-button {
+    min-width: 75px;
+    padding: 0 12px;
+  }
+
+  .gallery-explore-page .gallery-clear-button {
+    width: 100%;
+  }
+
+  .gallery-explore-page .artwork-grid {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    gap: 22px;
+  }
+
+  .gallery-explore-page .gallery-results-row {
+    width: calc(100% - 32px);
+  }
+
+  .gallery-explore-page .gallery-pagination {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+.gallery-explore-page .artwork-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 30px !important;
+}
+/* =====================================================
+   ARTSPACE - PREMIUM ARTWORK DETAILS PAGE
+   Ivory | Terracotta | Charcoal
+===================================================== */
+
+/* MAIN PAGE */
+
+.artwork-details-page {
+  min-height: 100vh;
+  padding: 45px 5% 90px;
+  background: #f8f5ef;
+  color: #292820;
+}
+
+/* BACK TO EXPLORE */
+
+
+.artwork-details-page .gallery-back-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  width: fit-content;
+  margin: 0 auto 35px 0;
+
+  color: #777168;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.artwork-details-page .gallery-back-link:hover {
+  color: #a85f43;
+}
+
+.artwork-details-page .gallery-back-link span {
+  font-size: 21px;
+}
+
+
+.artwork-details-page .gallery-back-link:hover {
+  color: #a85f43;
+}
+
+.artwork-details-page .gallery-back-link span {
+  font-size: 21px;
+}
+
+/* MAIN DETAILS LAYOUT */
+
+.artwork-details-page .artwork-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 65px;
+
+  width: min(100%, 1200px);
+  margin: 0 auto;
+}
+
+/* ARTWORK IMAGE CONTAINER */
+
+.artwork-details-page .artwork-details-image-wrap {
+  position: sticky;
+  top: 35px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 570px;
+  padding: 35px;
+
+  background: #ffffff;
+  border: 1px solid #e9e2d8;
+  border-radius: 15px;
+
+  box-shadow: 0 8px 30px rgba(40, 35, 29, 0.06);
+  overflow: hidden;
+}
+
+/* ARTWORK IMAGE */
+
+.artwork-details-page .artwork-details-image {
+  display: block;
+  width: 100%;
+  height: 500px;
+
+  object-fit: contain;
+
+  border-radius: 5px;
+  transition: transform 0.4s ease;
+}
+
+.artwork-details-page .artwork-details-image-wrap:hover
+.artwork-details-image {
+  transform: scale(1.025);
+}
+
+/* IMAGE LABEL */
+
+.artwork-details-page .details-image-label {
+  position: absolute;
+  left: 25px;
+  bottom: 25px;
+
+  padding: 9px 15px;
+
+  background: rgba(41, 40, 32, 0.9);
+  color: #ffffff;
+
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* RIGHT INFORMATION SECTION */
+
+.artwork-details-page .artwork-details-info {
+  padding: 20px 0;
+}
+
+/* CATEGORY */
+
+.artwork-details-page .artwork-details-info .gallery-eyebrow {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 9px 15px;
+
+  background: #f2e8df;
+  color: #a85f43;
+
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* ARTWORK TITLE */
+
+.artwork-details-page .artwork-details-info h1 {
+  margin: 0 0 18px;
+
+  color: #292820;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 49px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+/* ARTIST NAME */
+
+.artwork-details-page .artwork-details-artist {
+  margin: 0 0 25px;
+  color: #777168;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.artwork-details-page .artwork-details-artist strong {
+  color: #a85f43;
+  font-weight: 700;
+}
+
+/* PRICE */
+
+.artwork-details-page .artwork-details-price {
+  margin: 0 0 25px;
+
+  color: #292820;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* DIVIDER */
+
+.artwork-details-page .details-divider {
+  width: 100%;
+  height: 1px;
+  margin: 25px 0 30px;
+  background: #e6ded3;
+}
+
+/* ABOUT ARTWORK */
+
+.artwork-details-page .artwork-details-info h2 {
+  margin: 0 0 13px;
+
+  color: #292820;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.artwork-details-page .artwork-details-description {
+  margin: 0;
+
+  color: #777168;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* ARTIST BIO */
+
+.artwork-details-page .details-artist-bio {
+  margin-top: 30px;
+  padding: 23px;
+
+  background: #ffffff;
+  border: 1px solid #e9e2d8;
+  border-left: 4px solid #a85f43;
+  border-radius: 9px;
+}
+
+.artwork-details-page .details-artist-bio h2 {
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+.artwork-details-page .details-artist-bio p {
+  margin: 0;
+  color: #777168;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   CUSTOMER ACTION BUTTONS
+===================================================== */
+
+.artwork-details-page .details-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 35px;
+}
+
+/* BUTTON BASE */
+
+.artwork-details-page .details-actions .gallery-primary-link,
+.artwork-details-page .details-login-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 53px;
+  padding: 14px 22px;
+
+  background: #292820;
+  color: #ffffff;
+
+  border: 1px solid #292820;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* BUTTON HOVER */
+
+.artwork-details-page .details-actions .gallery-primary-link:hover,
+.artwork-details-page .details-login-link:hover {
+  background: #a85f43;
+  border-color: #a85f43;
+  color: #ffffff;
+}
+
+/* BUTTON DISABLED */
+
+.artwork-details-page .details-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* WISHLIST BUTTON - OUTLINE STYLE */
+
+.artwork-details-page .details-actions button:first-child {
+  background: #ffffff;
+  color: #a85f43;
+  border-color: #d9b9aa;
+}
+
+.artwork-details-page .details-actions button:first-child:hover {
+  background: #f7eee9;
+  border-color: #a85f43;
+}
+
+/* ACTION FEEDBACK */
+
+.artwork-details-page .details-action-message {
+  margin: 5px 0 0;
+  padding: 13px 16px;
+
+  background: #f2eee7;
+  color: #555047;
+
+  border-left: 3px solid #a85f43;
+  border-radius: 5px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* GUEST CALLOUT */
+
+.artwork-details-page .details-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-top: 30px;
+  padding: 19px;
+
+  background: #f2eae1;
+  border: 1px solid #eadbce;
+  border-radius: 9px;
+}
+
+.artwork-details-page .details-callout > span {
+  color: #a85f43;
+  font-size: 23px;
+}
+
+.artwork-details-page .details-callout p {
+  margin: 0;
+  color: #696157;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* LOGIN LINK */
+
+.artwork-details-page .details-login-link {
+  margin-top: 18px;
+}
+
+/* =====================================================
+   LOADING STATE
+===================================================== */
+
+.details-state {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  padding: 40px 20px;
+  background: #f8f5ef;
+  color: #777168;
+  text-align: center;
+}
+
+.details-loading-image {
+  width: min(400px, 85%);
+  height: 300px;
+
+  background: linear-gradient(
+    90deg,
+    #eee9e1 25%,
+    #f8f5ef 50%,
+    #eee9e1 75%
+  );
+
+  background-size: 200% 100%;
+  border-radius: 12px;
+  animation: details-loading 1.5s infinite;
+}
+
+@keyframes details-loading {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* =====================================================
+   ARTWORK NOT FOUND
+===================================================== */
+
+.details-not-found {
+  width: min(100%, 600px);
+  padding: 55px 30px;
+
+  background: #ffffff;
+  border: 1px solid #e9e2d8;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 30px rgba(40, 35, 29, 0.06);
+}
+
+.details-not-found > span {
+  color: #a85f43;
+  font-size: 38px;
+}
+
+.details-not-found h1 {
+  margin: 18px 0 12px;
+  color: #292820;
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.details-not-found p {
+  margin-bottom: 25px;
+  color: #777168;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.details-not-found .gallery-primary-link {
+  display: inline-flex;
+  padding: 13px 22px;
+
+  background: #292820;
+  color: #ffffff;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 950px) {
+
+  .artwork-details-page {
+    padding: 35px 4% 65px;
+  }
+
+  .artwork-details-page .artwork-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .artwork-details-page .artwork-details-image-wrap {
+    min-height: 430px;
+    padding: 25px;
+  }
+
+  .artwork-details-page .artwork-details-image {
+    height: 380px;
+  }
+
+  .artwork-details-page .artwork-details-info h1 {
+    font-size: 36px;
+  }
+
+  .artwork-details-page .artwork-details-price {
+    font-size: 25px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+  .artwork-details-page {
+    padding: 25px 17px 55px;
+  }
+
+  .artwork-details-page .gallery-back-link {
+    margin-bottom: 23px;
+    font-size: 13px;
+  }
+
+  .artwork-details-page .artwork-details {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .artwork-details-page .artwork-details-image-wrap {
+    position: relative;
+    top: auto;
+
+    min-height: 320px;
+    padding: 20px;
+  }
+
+  .artwork-details-page .artwork-details-image {
+    height: 300px;
+  }
+
+  .artwork-details-page .details-image-label {
+    left: 15px;
+    bottom: 15px;
+    font-size: 9px;
+  }
+
+  .artwork-details-page .artwork-details-info {
+    padding: 0 2px;
+  }
+
+  .artwork-details-page .artwork-details-info h1 {
+    font-size: 35px;
+  }
+
+  .artwork-details-page .artwork-details-price {
+    font-size: 27px;
+  }
+
+  .artwork-details-page .artwork-details-info h2 {
+    font-size: 21px;
+  }
+
+  .artwork-details-page .artwork-details-description {
+    font-size: 13px;
+  }
+
+  .artwork-details-page .details-artist-bio {
+    padding: 19px;
+  }
+
+  .artwork-details-page .details-actions {
+    margin-top: 27px;
+  }
+}

@@ -1,0 +1,55 @@
+/* ==================================
+   ARTSPACE GLOBAL APP STYLES
+================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f8f4ed;
+  color: #24221f;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Remove mouse-click focus box */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep keyboard navigation accessible */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #a85f43;
+  outline-offset: 3px;
+}

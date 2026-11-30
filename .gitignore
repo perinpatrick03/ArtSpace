@@ -1,0 +1,16 @@
+# Environment variables
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Backend dependencies
+backend/node_modules/
+
+# Uploaded artwork images
+backend/uploads/*
+!backend/uploads/.gitkeep
