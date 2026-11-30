@@ -65,6 +65,7 @@ import "./styles/auth.css";
 import "./styles/artwork.css";
 import "./styles/Gallery.css";
 import "./styles/Admin.css";
+import "./styles/responsive.css";
 
 
 function AppRoutes() {

@@ -5,8 +5,7 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
-const path = require("path");
-const fs = require("fs");
+
 
 dotenv.config();
 
@@ -21,17 +20,6 @@ const adminRoutes = require("./routes/adminRoutes");
 // Middleware
 app.use(cors());
 app.use(express.json());
-
-// Upload directory
-const uploadDirectory = path.resolve(__dirname, "uploads");
-
-// Check upload directory
-if (!fs.existsSync(uploadDirectory)) {
-  fs.mkdirSync(uploadDirectory, { recursive: true });
-}
-
-// Serve uploaded images
-app.use("/uploads", express.static(uploadDirectory));
 
 // Authentication Routes
 app.use("/api/v1/auth", authRoutes);
@@ -70,7 +58,7 @@ mongoose
   .then(() => {
     console.log("MongoDB Connected Successfully!");
 
-    console.log("Artwork upload directory:", uploadDirectory);
+    //console.log("Artwork upload directory:", uploadDirectory);
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
