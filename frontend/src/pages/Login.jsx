@@ -84,7 +84,6 @@ export default function Login() {
             aria-pressed={showPassword}
           >
             {showPassword ? (
-              // Eye closed
               <svg
                 viewBox="0 0 24 24"
                 width="21"
@@ -102,7 +101,6 @@ export default function Login() {
                 <path d="M6.2 6.2C3.9 7.7 2.7 9.8 2 12c1 2.5 4.5 7 10 7 1.1 0 2.1-.2 3-.5" />
               </svg>
             ) : (
-              // Eye open
               <svg
                 viewBox="0 0 24 24"
                 width="21"
